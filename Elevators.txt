@@ -13,8 +13,7 @@ Assumptions:
 * Simplification: a passenger may first ride in the wrong direction (e.g. wants to go down but boards a car still heading up). 
  Boarding only passengers going the car's way would be a change local to the boarding step in ElevatorController.
 * No capacity limit.
-* A floor with waiting passengers gets an elevator only if no elevator
-  already has that floor in its destinations.
+* A car is dispatched when a floor's call button lights up; pressing an already-lit button dispatches nothing. A car that only drops someone off at a floor does not count as answering its call.
 * Invalid calls are rejected: floors out of range, or start == destination.
 * Within a tick: clock advances → new calls registered → controller.step(now).
 
