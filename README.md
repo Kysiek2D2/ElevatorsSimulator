@@ -118,3 +118,13 @@ t=7	|	on floor 0, destinations empty, IDLE	|	nothing
 2. I prepared more detailed description, basing on agent's feedback and my own ideas. Again, asked agent for a feedback.
 3. Agent agreed on some parts. He well insisted on having two strategies instead of one that I initially planned.
 4. Then several loops on planning feedback from Agent. Agent tended to overcomplicate things.
+
+==== 'tick' flow ====
+Simulation.tick(p1, p2...)
+├─ 1. Clock.tickTime()                          time + 1
+├─ 2. ElevatorController.call(p, now)           for each new passenger
+└─ 3. ElevatorController.step(now)              the algorithm
+       ├─ a) assignWaitingFloors()
+       ├─ b) planNextStops()
+       ├─ c) operate(elevator) for each elevator
+       └─ d) log.info(BuildingStateFormatter.format(...))
